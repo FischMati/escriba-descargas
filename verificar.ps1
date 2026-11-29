@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
-$version = '0.1.12'
-$url = 'https://github.com/FischMati/escriba-descargas/releases/download/v0.1.12/Escriba_0.1.12_x64-setup.exe'
-$hash = '3fca73f053618dbae62192f357f3032f2ed1f663e41c73a1baac7d99798df59c'
+$version = '0.1.13'
+$url = 'https://github.com/FischMati/escriba-descargas/releases/download/v0.1.13/Escriba_0.1.13_x64-setup.exe'
+$hash = '5c775576f778465b2085c320409d70cdb94c115e4c20ae12bbdae967c4d35e5a'
   $setup = Join-Path $env:RUNNER_TEMP "Escriba-$version.exe"
   Invoke-WebRequest $url -OutFile $setup
   if ((Get-FileHash $setup -Algorithm SHA256).Hash -ne $hash) { throw 'Cambió el instalador' }
@@ -26,4 +26,4 @@ $hash = '3fca73f053618dbae62192f357f3032f2ed1f663e41c73a1baac7d99798df59c'
   Start-Process $exe -WorkingDirectory $dir
   node comprobar.mjs
   if ($LASTEXITCODE -ne 0) { throw 'Falló la actualización o no se conservó la sesión' }
-  if ((Get-Item $exe).VersionInfo.ProductVersion -notlike '0.1.13*') { throw 'No se instaló la versión publicada' }
+  if ((Get-Item $exe).VersionInfo.ProductVersion -notlike '0.1.14*') { throw 'No se instaló la versión publicada' }

@@ -16,12 +16,12 @@ async function connectVersion(version) {
   }
   throw Error('La app no abrió la versión '+version);
 }
-const page=await connectVersion('0.1.12');
+const page=await connectVersion('0.1.13');
 const pass='Esta bóveda es de prueba 2026';
 const name='Prueba de actualización';
 
   const aviso = page.getByRole('dialog', {name:'Actualizar Escriba'});
-  await aviso.getByRole('button',{name:'Actualizar a 0.1.13 y reiniciar'}).waitFor({timeout:50000});
+  await aviso.getByRole('button',{name:'Actualizar a 0.1.14 y reiniciar'}).waitFor({timeout:50000});
   await aviso.getByRole('button',{name:'Cerrar'}).click();
   await page.getByPlaceholder('Ej.: Laura Ruiz').fill('Prueba');
   await page.locator('input[type=password]').nth(0).fill(pass);
@@ -37,11 +37,11 @@ const name='Prueba de actualización';
   await page.getByRole('button',{name:'Bloquear',exact:true}).click();
 
 await page.reload();
-const update=page.getByRole('button',{name:'Actualizar a 0.1.13 y reiniciar'});
+const update=page.getByRole('button',{name:'Actualizar a 0.1.14 y reiniciar'});
 await update.waitFor({timeout:50000});
 await update.click();
 console.log('Actualización solicitada desde la app');
-const next=await connectVersion('0.1.13');
+const next=await connectVersion('0.1.14');
 await next.locator('input[type=password]').fill(pass);
 await next.getByRole('button',{name:'Desbloquear',exact:true}).click();
 await next.getByRole('button',{name:new RegExp(name)}).first().click();
@@ -55,5 +55,5 @@ await next.getByRole('button',{name:'Contactos',exact:true}).click();
 await next.getByRole('button',{name:'Agregar contacto',exact:true}).click();
 await next.getByRole('button',{name:'Tengo un código'}).click();
 await next.getByLabel('Código de invitación').waitFor();
-console.log('El instalador firmado reinició Escriba 0.1.13 y la bóveda conservó su sesión.');
+console.log('El instalador firmado reinició Escriba 0.1.14 y la bóveda conservó su sesión.');
 process.exit(0);
