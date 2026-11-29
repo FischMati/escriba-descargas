@@ -46,6 +46,11 @@ await next.locator('input[type=password]').fill(pass);
 await next.getByRole('button',{name:'Desbloquear',exact:true}).click();
 await next.getByRole('button',{name:new RegExp(name)}).first().click();
 await next.getByRole('heading',{name}).waitFor();
+const fuente=next.getByRole('combobox',{name:'Fuente de grabación'});
+await fuente.waitFor();
+assert.equal(await fuente.locator('option').filter({hasText:'Zoom de escritorio'}).count(),1);
+console.log('La sesión conservada ofrece la nueva fuente de Zoom en Windows.');
+
 await next.getByRole('button',{name:'Contactos',exact:true}).click();
 await next.getByRole('button',{name:'Agregar contacto',exact:true}).click();
 await next.getByRole('button',{name:'Tengo un código'}).click();
