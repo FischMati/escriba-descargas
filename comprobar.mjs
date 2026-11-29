@@ -51,6 +51,15 @@ await fuente.waitFor();
 assert.equal(await fuente.locator('option').filter({hasText:'Zoom de escritorio'}).count(),1);
 console.log('La sesión conservada ofrece la nueva fuente de Zoom en Windows.');
 
+const split = next.getByRole('button',{name:'Dividir sesión',exact:true});
+const names = next.getByRole('button',{name:'Nombrar voces',exact:true});
+assert.equal(await split.count(),0);
+assert.equal(await names.count(),0);
+await next.getByRole('button',{name:'Opciones de sesión'}).click();
+const options = next.getByRole('dialog',{name:'Opciones de sesión'});
+await options.getByRole('button',{name:'Renombrar sesión'}).waitFor();
+assert.equal(await options.getByRole('button',{name:'Dividir sesión',exact:true}).count(),0);
+await options.getByRole('button',{name:'Cerrar',exact:true}).click();
 await next.getByRole('button',{name:'Contactos',exact:true}).click();
 await next.getByRole('button',{name:'Agregar contacto',exact:true}).click();
 await next.getByRole('button',{name:'Tengo un código'}).click();
