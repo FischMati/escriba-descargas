@@ -30,8 +30,14 @@ shasum -a 256 ~/Downloads/Escriba-mac-arm64.dmg
 En Windows, abrí PowerShell en la carpeta de la descarga. Reemplazá el nombre del archivo por el de la versión que bajaste.
 
 ```powershell
-Get-FileHash .\Escriba_0.2.5_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\Escriba_0.2.6_x64-setup.exe -Algorithm SHA256
 ```
+
+## Nombre para tus contactos
+
+En **Cuenta → Nombre para tus contactos**, escribí el nombre que querés mostrar y elegí **Guardar nombre**. Para recibir el cambio, ambos equipos necesitan Escriba Medical 0.2.6 o posterior y deben sincronizar con la bóveda abierta. No hace falta volver a vincularse. Si alguien te puso un alias, conserva ese alias.
+
+El cambio de nombre deja intactos el historial, las voces y el número de seguridad. **Nombre en las llamadas** sigue siendo un ajuste independiente.
 
 ## Privacidad y actualizaciones
 
