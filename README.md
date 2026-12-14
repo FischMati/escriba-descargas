@@ -4,7 +4,7 @@ Escriba Medical transcribe conversaciones y prepara resúmenes en tu computadora
 
 **Es una versión preliminar. Usá solo datos ficticios.** El cifrado todavía no pasó por una auditoría externa. Los instaladores no tienen firma de distribución y la aplicación para Mac todavía no está notarizada.
 
-[Descargas y requisitos](https://fischmati.github.io/escriba-medical/#descargas) · [Seis tutoriales](https://fischmati.github.io/escriba-medical/tutoriales/) · [Última versión](https://github.com/FischMati/escriba-descargas/releases/latest)
+[Descargas y requisitos](https://fischmati.github.io/escriba-medical/#descargas) · [Ocho tutoriales](https://fischmati.github.io/escriba-medical/tutoriales/) · [Última versión](https://github.com/FischMati/escriba-descargas/releases/latest)
 
 <a id="escriba-para-windows"></a>
 
@@ -30,11 +30,15 @@ shasum -a 256 ~/Downloads/Escriba-mac-arm64.dmg
 En Windows, abrí PowerShell en la carpeta de la descarga. Reemplazá el nombre del archivo por el de la versión que bajaste.
 
 ```powershell
-Get-FileHash .\Escriba_0.2.3_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\Escriba_0.2.4_x64-setup.exe -Algorithm SHA256
 ```
 
 ## Privacidad y actualizaciones
 
 La transcripción, los resúmenes y las respuestas se procesan en el equipo. Si conservás el audio, la app lo guarda cifrado. Para enviar una sesión a otra persona, vinculá su contacto y comparen el número de seguridad por llamada o en persona. Solo si coincide, confirmá la verificación y compartí la sesión. El envío usa cifrado de extremo a extremo.
+
+Para sincronizar las correcciones de voz, actualizá los dos equipos. Abrí **Compartir → Con un contacto** en la sesión y elegí **Corregir voces**. Quien grabó puede actualizar el título compartido.
+
+En **Ajustes → Conexiones** podés instalar el conector de Antigravity. Solo recibe la vista de temas y frases que autorices desde **Compartir → Antigravity**. Revisá la vista antes de habilitarla. El contexto puede identificar a una persona. El conector no acredita cumplimiento de HIPAA y el proveedor puede conservar lo que ya recibió.
 
 En Mac, esta versión requiere actualización manual. Descargá el DMG de la última versión y abrilo para instalarla. Los archivos de actualización mantienen el nombre Escriba para que las instalaciones anteriores puedan encontrarlos. El [código fuente de Escriba Medical](https://github.com/FischMati/escriba-medical) está en un repositorio separado.
