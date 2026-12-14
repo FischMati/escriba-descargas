@@ -8,9 +8,9 @@ Escriba Medical transcribe conversaciones y prepara resúmenes en tu computadora
 
 ## Instalar en Android
 
-[Descargá el APK y seguí la guía para Android](https://fischmati.github.io/escriba-medical/android/). La versión 0.2.7 requiere Android 8 o posterior y un dispositivo ARM64. Se distribuye como APK de prueba fuera de Google Play.
+[Descargá el APK y seguí la guía para Android](https://fischmati.github.io/escriba-medical/android/). La versión 0.2.8 requiere Android 8 o posterior y un dispositivo ARM64. Se distribuye como APK de prueba fuera de Google Play.
 
-Si ya tenés Escriba en ese teléfono, actualizá la app sin desinstalarla ni borrar sus datos. Si cambiaste de equipo y no tenés una copia de la bóveda anterior, creá una nueva y pedí una invitación a tus contactos. Comparen el número de seguridad completo antes de verificar el vínculo. La invitación nueva no traslada el historial. Cada contacto puede volver a compartir las sesiones que grabó.
+En Android 0.2.7, las capturas de una sesión podían quedar habilitadas después de un reinicio. Si ya tenés Escriba en ese teléfono, actualizá la app sin desinstalarla ni borrar sus datos. Si cambiaste de equipo y no tenés una copia de la bóveda anterior, creá una nueva y pedí una invitación a tus contactos. Comparen el número de seguridad completo antes de verificar el vínculo. La invitación nueva no traslada el historial. Cada contacto puede volver a compartir las sesiones que grabó.
 
 Para grabar, mantené la app abierta. Android usa el micrófono del teléfono. También podés importar un archivo de audio. Para descargar los modelos recomendados, reservá alrededor de 1,3 GB más el espacio para tus grabaciones.
 
@@ -43,7 +43,7 @@ Get-FileHash .\Escriba_0.2.7_x64-setup.exe -Algorithm SHA256
 
 ## Optimizar un título
 
-Abrí una sesión terminada y elegí **Optimizar título**. Podés revisar una sugerencia incluso si el título actual lo escribiste vos. Con **Descartar** se conserva el título anterior. Si elegís **Usar título**, el cambio de una sesión compartida se sincroniza con el equipo que la grabó.
+Abrí una sesión terminada y elegí **Optimizar título**. Podés revisar una sugerencia incluso si el título actual lo escribiste vos. En Android, [podés editar esa propuesta antes de aceptarla](https://fischmati.github.io/escriba-medical/tutoriales/?v=editar-titulo-android). Con **Descartar** se conserva el título anterior. Si elegís **Usar título**, el cambio de una sesión compartida se sincroniza con el equipo que la grabó.
 
 ## Nombre para tus contactos
 
