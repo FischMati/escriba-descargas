@@ -30,14 +30,18 @@ shasum -a 256 ~/Downloads/Escriba-mac-arm64.dmg
 En Windows, abrí PowerShell en la carpeta de la descarga. Reemplazá el nombre del archivo por el de la versión que bajaste.
 
 ```powershell
-Get-FileHash .\Escriba_0.2.4_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\Escriba_0.2.5_x64-setup.exe -Algorithm SHA256
 ```
 
 ## Privacidad y actualizaciones
 
 La transcripción, los resúmenes y las respuestas se procesan en el equipo. Si conservás el audio, la app lo guarda cifrado. Para enviar una sesión a otra persona, vinculá su contacto y comparen el número de seguridad por llamada o en persona. Solo si coincide, confirmá la verificación y compartí la sesión. El envío usa cifrado de extremo a extremo.
 
-Para sincronizar las correcciones de voz, actualizá los dos equipos. Abrí **Compartir → Con un contacto** en la sesión y elegí **Corregir voces**. Quien grabó puede actualizar el título compartido.
+Al tocar **Grabar**, elegí **Solo para mí** o seleccioná un contacto. Si confirmás **Grabar y sincronizar**, la otra persona recibirá el título, la transcripción, las voces y el resumen cuando termine la transcripción. El audio y tus notas personales quedan en tu equipo. Podés cancelar el envío mientras grabás.
+
+Para sincronizar las correcciones, actualizá los dos equipos y abrí ambas bóvedas. Abrí **Voces** en la sesión compartida para revisar los fragmentos o cambiar el nombre de una voz. Para editar el título, hacé clic en él. En una sesión entre dos personas, el equipo que grabó confirma el título al sincronizar.
+
+[Sincronizar al grabar](https://fischmati.github.io/escriba-medical/tutoriales/?v=compartir) · [Corregir voces y títulos](https://fischmati.github.io/escriba-medical/tutoriales/?v=voces)
 
 En **Ajustes → Conexiones** podés instalar el conector de Antigravity. Solo recibe la vista de temas y frases que autorices desde **Compartir → Antigravity**. Revisá la vista antes de habilitarla. El contexto puede identificar a una persona. El conector no acredita cumplimiento de HIPAA y el proveedor puede conservar lo que ya recibió.
 
