@@ -1,75 +1,40 @@
-# Escriba para Windows
+# Escriba Medical
 
-Escriba graba una conversación entre dos personas y la transcribe en tu PC. También resume y
-responde preguntas sobre lo que se dijo, con un modelo de IA que corre en la misma PC.
+Escriba Medical transcribe conversaciones y prepara resúmenes en tu computadora. Podés revisar el audio, editar tus notas y hacer preguntas sobre una sesión. La app guarda la información en una bóveda cifrada.
 
-### [Descargar la última versión](https://github.com/FischMati/escriba-descargas/releases/latest)
+**Es una versión preliminar. Usá solo datos ficticios.** El cifrado todavía no pasó por una auditoría externa. Los instaladores no tienen firma de distribución y la aplicación para Mac todavía no está notarizada.
 
-En la página de la versión, dentro de **Assets**, bajá `Escriba_…_x64-setup.exe`.
+[Descargas y requisitos](https://fischmati.github.io/escriba-medical/#descargas) · [Seis tutoriales](https://fischmati.github.io/escriba-medical/tutoriales/) · [Última versión](https://github.com/FischMati/escriba-descargas/releases/latest)
 
-> **Estado:** versión preliminar. Todavía no tiene una auditoría externa del cifrado ni un
-> instalador firmado. Hasta entonces, no conviene usarla con datos sensibles reales.
-
-## Qué necesitás
-
-- Windows 10 u 11 de 64 bits.
-- Un procesador con AVX2: Intel Core de 4.ª generación (2013) o posterior, o AMD Ryzen.
-- 16 GB de memoria RAM (recomendado).
-- Unos 7 GB libres en el disco: la primera vez, la app descarga los modelos de IA (≈6 GB).
-- Internet para instalar y para descargar los modelos. Después transcribe y resume sin
-  conexión.
-
-Una placa de video hace que la transcripción y el resumen salgan más rápido, pero no hace falta.
+<a id="escriba-para-windows"></a>
 
 ## Instalar
 
-1. Bajá el instalador desde [la última versión](https://github.com/FischMati/escriba-descargas/releases/latest).
-2. Abrilo. Como todavía no está firmado, Windows muestra «Windows protegió tu PC»: tocá
-   **Más información → Ejecutar de todas formas**. Se instala solo para tu usuario y no pide
-   permisos de administrador.
-3. Permití el micrófono: **Configuración → Privacidad y seguridad → Micrófono → Permitir que
-   las aplicaciones de escritorio accedan al micrófono**.
+Antes de actualizar, terminá la grabación, cerrá la aplicación anterior y comprobá que tenés el código de recuperación. Si ya usabas Escriba, abrí la bóveda con tu contraseña habitual.
 
-La app no se actualiza sola: las versiones nuevas se publican en esta página.
+1. En [la última versión](https://github.com/FischMati/escriba-descargas/releases/latest), elegí el instalador para tu equipo. En Mac con Apple Silicon y macOS 14.4 o posterior, descargá el DMG. En Windows 10 u 11 de 64 bits (x64), descargá el archivo que termina en `_x64-setup.exe`.
+2. Antes de abrir el instalador, compará su suma SHA-256 con la del archivo `SHA256SUMS.txt` de la misma versión. Si no coincide, descartá la descarga.
+3. En Mac, abrí el DMG y arrastrá Escriba Medical a Aplicaciones. En Windows, abrí el EXE y seguí las instrucciones del instalador.
+4. Si es tu primera vez, creá la bóveda y guardá el código de recuperación fuera de la computadora. Si perdés tanto la contraseña como el código, no vas a poder abrir la bóveda.
+5. Conectate a internet para descargar los modelos. Reservá al menos 8 GB para los modelos, además del espacio para la app y tus grabaciones. El tamaño depende del modelo de resumen que use tu equipo.
+6. Antes de grabar, pedí permiso a la otra persona. Probá la app con una conversación ficticia y revisá la transcripción y el resumen.
 
-## Primer uso
+## Verificar el archivo
 
-1. Creá tu bóveda con tu nombre y una contraseña larga. **Guardá el código de recuperación**
-   en un lugar seguro: sin la contraseña y sin ese código, las sesiones no se pueden recuperar.
-2. Cuando la app lo pida, descargá los modelos de IA (≈6 GB). La descarga se puede pausar y
-   retomar.
-3. Creá una sesión, tocá **Grabar** y, al final, **Terminar**. El texto aparece mientras se
-   habla.
+En Mac, si guardaste el DMG en Descargas, ejecutá este comando en Terminal.
 
-Los primeros 30 días son de prueba. Después, para grabar y usar la IA hace falta una licencia,
-que se activa en **Ajustes → Licencia**. Las sesiones guardadas se pueden leer siempre.
-
-## Privacidad
-
-- El audio se transcribe en tu PC y no se guarda.
-- Las sesiones quedan cifradas en el disco: para abrirlas hacen falta tu contraseña y un
-  secreto que Windows guarda para tu usuario.
-- Los modelos de IA corren en procesos aislados, sin acceso a internet.
-- Compartir una sesión con otra persona es opcional y va cifrado de extremo a extremo. El
-  servidor que pasa los mensajes no ve el contenido ni los nombres; sí ve tamaños, horarios y
-  direcciones IP.
-
-## Comprobar que el instalador es el original
-
-Cada versión se publica acá con el SHA-256 del instalador, y GitHub no permite cambiar los
-archivos de una versión ya publicada. Para comparar, abrí PowerShell y escribí (con el nombre
-del archivo que bajaste):
-
-```powershell
-Get-FileHash "$HOME\Downloads\Escriba_0.1.0_x64-setup.exe"
+```sh
+shasum -a 256 ~/Downloads/Escriba-mac-arm64.dmg
 ```
 
-Tiene que dar el mismo SHA-256 que muestra la página de la versión (mayúsculas o minúsculas da
-igual). Con [GitHub CLI](https://cli.github.com) también se puede comprobar la certificación
-que firma GitHub al publicar:
+En Windows, abrí PowerShell en la carpeta de la descarga. Reemplazá el nombre del archivo por el de la versión que bajaste.
 
 ```powershell
-gh release verify-asset v0.1.0 "$HOME\Downloads\Escriba_0.1.0_x64-setup.exe" --repo FischMati/escriba-descargas
+Get-FileHash .\Escriba_0.2.3_x64-setup.exe -Algorithm SHA256
 ```
 
-El código de Escriba no es público por ahora: esta página solo publica los instaladores.
+## Privacidad y actualizaciones
+
+La transcripción, los resúmenes y las respuestas se procesan en el equipo. Si conservás el audio, la app lo guarda cifrado. Para enviar una sesión a otra persona, vinculá su contacto y comparen el número de seguridad por llamada o en persona. Solo si coincide, confirmá la verificación y compartí la sesión. El envío usa cifrado de extremo a extremo.
+
+En Mac, esta versión requiere actualización manual. Descargá el DMG de la última versión y abrilo para instalarla. Los archivos de actualización mantienen el nombre Escriba para que las instalaciones anteriores puedan encontrarlos. El [código fuente de Escriba Medical](https://github.com/FischMati/escriba-medical) está en un repositorio separado.
