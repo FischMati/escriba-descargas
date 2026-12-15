@@ -38,7 +38,7 @@ shasum -a 256 ~/Downloads/Escriba-mac-arm64.dmg
 En Windows, abrí PowerShell en la carpeta de la descarga. Reemplazá el nombre del archivo por el de la versión que bajaste.
 
 ```powershell
-Get-FileHash .\Escriba_0.2.7_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\Escriba_0.2.8_x64-setup.exe -Algorithm SHA256
 ```
 
 ## Optimizar un título
